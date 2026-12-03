@@ -1,0 +1,287 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-ivory: #faf5ef;
+    --bg-cream: #f4ebe0;
+    --ink-burgundy: #5e1d29;
+    --ink-wine: #7a2937;
+    --ink-charcoal: #2e2324;
+    --ink-muted: #6e595a;
+    --blush-soft: #f2d8d5;
+    --dusty-rose: #d9a7a4;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-ivory);
+    color: var(--ink-charcoal);
+    font-family: "Cormorant Garamond", Georgia, serif;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: var(--bg-ivory);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-serif-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-handwriting {
+  font-family: "Caveat", cursive;
+}
+
+/* Warm sunlit ivory canvas with subtle archival paper grain */
+.bg-romantic-canvas {
+  background-color: #fbf6ed;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% 18%, rgba(255, 249, 236, 0.94) 0%, rgba(249, 239, 221, 0.72) 55%, rgba(240, 224, 198, 0.52) 100%),
+    radial-gradient(circle at 18% 82%, rgba(242, 212, 148, 0.24) 0%, transparent 48%),
+    radial-gradient(circle at 85% 75%, rgba(226, 178, 96, 0.2) 0%, transparent 45%);
+}
+
+/* Soft horizontal ribbed laid paper texture matching uploaded cream envelope */
+.cream-ribbed-paper {
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      rgba(156, 130, 98, 0.065) 0px,
+      rgba(156, 130, 98, 0.065) 1px,
+      rgba(255, 252, 246, 0.35) 1px,
+      rgba(255, 252, 246, 0.35) 3.5px
+    );
+}
+
+/* Subtle cotton paper fiber & grain overlay */
+.paper-grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+}
+
+/* Realistic letter paper surface with warm aged highlights */
+.letter-paper-surface {
+  background-color: #fcf7ee;
+  background-image:
+    radial-gradient(ellipse at 25% 15%, rgba(255, 252, 247, 0.85) 0%, transparent 60%),
+    radial-gradient(ellipse at 85% 88%, rgba(234, 219, 198, 0.38) 0%, transparent 55%),
+    linear-gradient(180deg, rgba(255, 253, 248, 0.5) 0%, rgba(246, 236, 221, 0.35) 100%);
+  box-shadow:
+    0 24px 54px -18px rgba(72, 31, 38, 0.22),
+    0 8px 20px -6px rgba(72, 31, 38, 0.1),
+    0 0 0 1px rgba(173, 142, 124, 0.22),
+    inset 0 0 48px rgba(224, 200, 174, 0.22);
+}
+
+/* Slightly imperfect hand-trimmed deckled edge effect via subtle clip-path */
+.deckled-paper-edge {
+  clip-path: polygon(
+    0.3% 0.2%, 14% 0%, 28% 0.35%, 45% 0.05%, 62% 0.3%, 78% 0%, 92% 0.25%, 99.8% 0.15%,
+    100% 12%, 99.65% 27%, 99.95% 44%, 99.7% 61%, 100% 78%, 99.75% 91%, 99.9% 99.7%,
+    88% 99.95%, 71% 99.7%, 55% 100%, 38% 99.72%, 21% 99.95%, 8% 99.7%, 0.2% 99.85%,
+    0% 87%, 0.3% 71%, 0.05% 53%, 0.28% 36%, 0% 19%
+  );
+}
+
+/* Central paper fold crease */
+.paper-fold-crease {
+  background: linear-gradient(
+    180deg,
+    rgba(130, 96, 82, 0) 0%,
+    rgba(130, 96, 82, 0.07) 47%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(130, 96, 82, 0.05) 53%,
+    rgba(130, 96, 82, 0) 100%
+  );
+}
+
+/* 3D Perspective utilities for realistic envelope & paper animations */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Floating petals, hearts, and sparkles */
+@keyframes floatPetal {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg) scale(0.9);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(38px, 45vh, 0) rotate(135deg) scale(1);
+    opacity: 0.65;
+  }
+  88% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(-24px, 108vh, 0) rotate(260deg) scale(0.85);
+    opacity: 0;
+  }
+}
+
+@keyframes floatHeartUp {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6) rotate(-6deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.45;
+  }
+  55% {
+    transform: translate3d(18px, -48vh, 0) scale(1) rotate(8deg);
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(-14px, -98vh, 0) scale(0.75) rotate(-10deg);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkleSparkle {
+  0%, 100% {
+    transform: scale(0.5);
+    opacity: 0.12;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.7;
+  }
+}
+
+@keyframes burstHeartRise {
+  0% {
+    transform: translate3d(0, 10px, 0) scale(0.35);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(var(--tx, 0px), var(--ty, -110px), 0) scale(1.1) rotate(var(--rot, 12deg));
+    opacity: 0;
+  }
+}
+
+@keyframes sealBreakPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    opacity: 1;
+    filter: blur(0px);
+  }
+  30% {
+    transform: translate(-50%, -50%) scale(1.14) rotate(-5deg);
+    opacity: 1;
+  }
+  65% {
+    transform: translate(-50%, -56%) scale(0.92) rotate(8deg);
+    opacity: 0.65;
+    filter: blur(0.5px);
+  }
+  100% {
+    transform: translate(-50%, -70%) scale(0.4) rotate(18deg);
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+
+@keyframes letterPageEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(28px, 14px, 0) rotate(1.2deg) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes letterPageEnterReverse {
+  0% {
+    opacity: 0;
+    transform: translate3d(-28px, 14px, 0) rotate(-1.2deg) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes softFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-float-petal {
+  animation: floatPetal var(--duration, 18s) linear var(--delay, 0s) infinite;
+}
+
+.animate-float-heart {
+  animation: floatHeartUp var(--duration, 16s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.animate-twinkle {
+  animation: twinkleSparkle var(--duration, 4.5s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.animate-sway-sunflower {
+  animation: swaySunflower var(--duration, 9s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.animate-burst-heart {
+  animation: burstHeartRise 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-seal-break {
+  animation: sealBreakPulse 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-letter-next {
+  animation: letterPageEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-letter-prev {
+  animation: letterPageEnterReverse 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-soft-fade {
+  animation: softFadeIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-petal,
+  .animate-float-heart,
+  .animate-twinkle,
+  .animate-sway-sunflower {
+    animation: none !important;
+    opacity: 0.25 !important;
+  }
+  .animate-burst-heart,
+  .animate-seal-break,
+  .animate-letter-next,
+  .animate-letter-prev,
+  .animate-soft-fade {
+    animation-duration: 0.01ms !important;
+  }
+}

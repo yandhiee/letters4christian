@@ -1,0 +1,6 @@
+{
+  "name": "Letters for You",
+  "description": "An intimate, romantic digital love letter archive with realistic wax-sealed envelopes, physical opening animations, and handwritten letters.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
